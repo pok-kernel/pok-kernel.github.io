@@ -57,57 +57,9 @@
   -->
 
   <div class="post-content">
-    <h1 id="source-code">Source code</h1>
-
-<p>The source code can be found on the following <a href="https://github.com/pok-kernel/pok">github
-account</a>.</p>
-
-<h2 id="download-the-source-code">Download the source code</h2>
-<p>Just issue the following command</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/pok-kernel/pok.git
-</code></pre></div></div>
-
-<h1 id="dependencies">Dependencies</h1>
-<p>Make sure you have the following packages:</p>
-<ul>
-  <li>qemu</li>
-  <li>mtools</li>
-</ul>
-
-<p>If you are on ubuntu, you can install these packages using the following
-command:</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>apt-get install mtools qemu
-</code></pre></div></div>
-
-<p>You can check what packages are missing by issuing the following command</p>
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>make configure
-</code></pre></div></div>
-
-<h1 id="test-your-first-example">Test your first example</h1>
-
-<ol>
-  <li>Set the POK_PATH variable
-    <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>export POK_PATH=/where/you/have/the/pok/sources
-</code></pre></div>    </div>
-  </li>
-  <li>Configure your runtime by typing the following command.
-    <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cd $POK_PATH
-make configure
-</code></pre></div>    </div>
-    <p>The x86 architecture should be configured. If not, install
-the missing packages.</p>
-  </li>
-  <li>Go to the example and compile
-    <div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cd examples/semaphores
-make all
-make run
-</code></pre></div>    </div>
-  </li>
-</ol>
-
-<p>You should see QEMU starting with the compiled program.</p>
-
-<p><img src="/assets/qemu.png" alt="POK in QEMU" /></p>
+    <h1 id="quick-start">Quick start</h1>
+<p>Follow the <a href="https://github.com/pok-kernel/pok#quick-start-ubuntu-2404-x86-64-host">POK README quick start</a>
+to install the dependencies, build POK, and run it in QEMU.</p>
 
   </div>
 
