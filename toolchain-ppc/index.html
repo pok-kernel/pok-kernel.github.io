@@ -57,45 +57,8 @@
   -->
 
   <div class="post-content">
-    <h1 id="compile-and-install-powerpc-toolchain">Compile and install PowerPC toolchain</h1>
-
-<p>This has been done on Linux and Mac OS X. At this time, the PowerPC toolchain does not work on Windows.</p>
-
-<p>The target is <code class="highlighter-rouge">powerpc-elf</code>. So, you have to build binutils and gcc for this target. First, build and install binutils. Then, compile gcc.</p>
-
-<p>It has been tested with the following versions :</p>
-
-<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>binutils : 2.19
-gcc : 4.4.0
-</code></pre></div></div>
-
-<h2 id="build-and-install-binutils">Build and install binutils</h2>
-
-<ol>
-  <li>Download the lastest version of binutils</li>
-  <li>Untar the archive</li>
-  <li>Invoke configure for the powerpc-elf target: <code class="highlighter-rouge">./configure --target=powerpc-elf</code></li>
-  <li>Compile and install : make all install</li>
-</ol>
-
-<h2 id="build-and-install-gcc">Build and install gcc</h2>
-
-<p>Be sure that the pre-compiled binutils are in your PATH variable</p>
-
-<ol>
-  <li>Download gcc</li>
-  <li>Untar gcc (tar zxvf gcc….tgz)</li>
-  <li>Create a separate directory to build gcc (mkdir build)</li>
-  <li>Enter this directory (cd build)</li>
-  <li>Configure gcc distribution : <code class="highlighter-rouge">../gcc-x.x.x/configure --enable-languages=c --target=powerpc-elf --disable-libssp --without-headers --with-gnu-as --with-gnu-ld --with-newlib</code></li>
-  <li>Invoke make. This may fail. But most of the time, it fails during the tests so that you can install it even if the compile step fail.</li>
-  <li>Install, invoke make install</li>
-</ol>
-
-<h2 id="configure-the-pok-toolchain">Configure the POK toolchain</h2>
-
-<p>Issue <code class="highlighter-rouge">make configure</code> in the top directory of POK. If the toolchain is installed, it should print an appropriate message.</p>
-
+<h1 id="compile-and-install-powerpc-toolchain">PowerPC/PReP build guide</h1>
+<p>The legacy toolchain instructions have been retired. The <a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-ppc.md">maintained PowerPC/PReP guide</a> lists the cross-toolchain packages and shows how to build with Meson and boot the hello-world example in QEMU.</p>
 
   </div>
 
