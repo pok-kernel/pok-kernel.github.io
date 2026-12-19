@@ -50,69 +50,24 @@
     <div class="page-content">
       <div class="wrapper">
         <div class="home">
-<p>
-POK is an open-source partitioning microkernel for embedded systems, with
-ARINC 653 examples. See the <a href="/usage/">quick start</a> or the
-<a href="/documentation/#ports">port guides and test coverage</a>.
-</p>
+<h1>POK</h1>
+<p>POK is an open-source real-time microkernel for embedded systems. It lets
+applications share a processor while running in separate memory regions
+and scheduled time windows.</p>
 
-<section id="news" aria-labelledby="news-heading">
-<h1 id="news-heading">NEWS</h1>
-<h2>December 2026</h2>
-<ul>
-  <li><strong>New Arm and RISC-V ports:</strong> STM32 Cortex-M4
-    (<a href="https://github.com/pok-kernel/pok/pull/239">#239</a>),
-    Pico 2 Cortex-M33 (<a href="https://github.com/pok-kernel/pok/pull/280">#280</a>)
-    and Pico 2 Hazard3 (<a href="https://github.com/pok-kernel/pok/pull/281">#281</a>).
-    All three have QEMU and physical-board smoke coverage; see
-    <a href="/documentation/#ports">the test details</a>.</li>
-  <li><strong>Build and test:</strong> Meson replaced the legacy Make and Perl build
-    (<a href="https://github.com/pok-kernel/pok/pull/233">#233</a>).
-    QEMU coverage includes restored PowerPC/PReP and SPARC/LEON3 deployments,
-    selected x86 SMP tests and five handwritten middleware examples
-    (<a href="https://github.com/pok-kernel/pok/pull/229">#229</a>).
-    CI verifies x86 instruction-coverage reports
-    (<a href="https://github.com/pok-kernel/pok/pull/226">#226</a>).</li>
-  <li><strong>AADL and STM32:</strong> selected Ocarina, RAMSES and Spar
-    workflows are documented in the
-    <a href="https://github.com/pok-kernel/pok/blob/main/doc/generator-support.md">generator support guide</a>.
-    The STM32 LED matrix lab has both C and Ada variants
-    (<a href="https://github.com/pok-kernel/pok/pull/254">#254</a>,
-     <a href="https://github.com/pok-kernel/pok/pull/269">#269</a>).</li>
-  <li><strong>Fixes:</strong> corrected PowerPC syscall return atomicity and
-    first-tick timer arming
-    (<a href="https://github.com/pok-kernel/pok/pull/234">#234</a>,
-     <a href="https://github.com/pok-kernel/pok/pull/265">#265</a>);
-    fixed SPARC register-window preservation
-    (<a href="https://github.com/pok-kernel/pok/pull/219">#219</a>);
-    and fixed deployment-generator validation and doctest exit status
-    (<a href="https://github.com/pok-kernel/pok/pull/273">#273</a>,
-     <a href="https://github.com/pok-kernel/pok/pull/274">#274</a>)
-    and libpok string handling
-    (<a href="https://github.com/pok-kernel/pok/pull/245">#245</a>,
-     <a href="https://github.com/pok-kernel/pok/pull/248">#248</a>,
-     <a href="https://github.com/pok-kernel/pok/pull/275">#275</a>).</li>
-</ul>
-</section>
+<h2>Platforms</h2>
+<p>POK runs on 32-bit x86, PowerPC/PReP, SPARC/LEON3, STM32 Cortex-M4, and
+Raspberry Pi Pico 2 in either Arm Cortex-M33 or RISC-V Hazard3 mode. See the
+<a href="/documentation/#ports">port guides and test coverage</a> for what’s
+tested on each target.</p>
 
-<p>
-<strong>Important security information (september 2018)</strong>
-On September 12 2018, we have been made aware of a vulnerability in
-POK by Stephane Duverger from Airbus Group CERT. Theres is the
-description of the vulnerability:
-<em>"
-The POK micro-kernel is vulnerable to partition space segregation overflow vulnerability due to failure to properly validate user provided pointers during system calls.
-As a consequence, a malicious user partition code is able to read and/or write out of the memory space dedicated to its partition."
-</em>
-At the time of this disclosure, the project announced that a patch was in development.
-We thank Stephane for reporting the issue.
-</p>
-<p>
-   You can read about the security disclosure
-   here <a href="https://github.com/pok-kernel/pok/issues/9">on the issue
-       tracker</a>.
-</p>
+<h2>ARINC 653 APEX</h2>
+<p>POK implements services from the ARINC 653 Application Executive (APEX)
+interface for managing partitions and processes, coordinating their timing,
+and exchanging messages through sampling and queuing ports.</p>
 
+<p><a href="/usage/">Get started in QEMU</a> ·
+<a href="https://github.com/pok-kernel/pok">View the source</a></p>
 
 </div>
 
