@@ -57,9 +57,20 @@
   -->
 
   <div class="post-content">
-    <h1 id="quick-start">Quick start</h1>
-<p>Follow the <a href="https://github.com/pok-kernel/pok#quick-start-ubuntu-2404-x86-64-host">POK README quick start</a>
-to install the dependencies, build POK, and run it in QEMU.</p>
+<h1 id="quick-start">Quick start</h1>
+<p>On an x86-64 host, follow the <a href="https://github.com/pok-kernel/pok#quick-start-ubuntu-2404-x86-64-host">POK README quick start</a>
+to install the dependencies and clone the repository. Neither example
+below requires an AADL generator or hardware virtualization.</p>
+<ol>
+  <li><strong>Boot hello-world in QEMU.</strong> From the repository root:
+<pre><code>meson setup build-hello -Dpok_tests=hello_world_shutdown_qemu
+meson test -C build-hello --print-errorlogs -v</code></pre></li>
+  <li><strong>Exchange a message between two partitions.</strong> Run the
+    <a href="https://github.com/pok-kernel/pok/blob/main/testsuite/unitary_tests/arinc653_sampling/README.md">ARINC 653 APEX sampling example</a>
+    in a separate build directory:
+<pre><code>meson setup build-sampling -Dpok_tests=arinc653_sampling
+meson test -C build-sampling --print-errorlogs -v</code></pre></li>
+</ol>
 <p>For cross-builds and board-specific instructions, see the <a href="/documentation/#ports">port guides</a>.</p>
 
   </div>

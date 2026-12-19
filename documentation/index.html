@@ -57,7 +57,31 @@
   -->
 
   <div class="post-content">
-    <h1 id="training-materials">Training Materials</h1>
+<h1 id="ports">Ports and build guides</h1>
+<p>The <a href="https://github.com/pok-kernel/pok#support-and-test-coverage">upstream support and test matrix</a>
+distinguishes experimental ports, QEMU CI coverage, and physical-board
+smoke tests. QEMU coverage does not imply hardware equivalence.</p>
+<ul>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-x86.md">x86</a>: single-CPU and selected SMP tests in QEMU.</li>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-ppc.md">PowerPC/PReP</a> and
+    <a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-sparc.md">SPARC/LEON3</a>: selected single-core QEMU deployments.</li>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-arm.md">Arm Cortex-M4 / STM32 B-L475E-IOT01A</a>: experimental board port.</li>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-rp2350.md">Arm Cortex-M33</a> and
+    <a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-rp2350.md#risc-v-hazard3">RISC-V Hazard3</a>:
+    experimental single-core Raspberry Pi Pico 2 ports with UF2 builds.</li>
+</ul>
+
+<h1 id="technical-materials">Maintained guides and references</h1>
+<ul>
+  <li><a href="/usage/">Quick start and first examples</a></li>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/apex-baseline.md">ARINC 653 APEX service baseline and test coverage</a></li>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/generator-support.md">AADL generator support: Ocarina, RAMSES, and Spar</a></li>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/guides.md">Build the PDF or HTML user and developer guides</a></li>
+  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/reference.md">Build the kernel and libpok API references</a></li>
+</ul>
+
+<h1 id="training-materials">Historical training material</h1>
+<p>These slides describe earlier versions of POK. Use the maintained guides above for current build and tooling instructions.</p>
 <ul>
   <li><a href="/assets/01-pok-training-introduction.pdf">Introduction to the POK project</a></li>
   <li><a href="/assets/02-pok-training-specification.pdf">Specify system requirements (either by AADL or XML
@@ -67,35 +91,6 @@ files)</a></li>
   <li><a href="/assets/04-pok-training-validation-certification.pdf">Validation and Certification tools for
 POK</a></li>
   <li><a href="/assets/05-pok-training-pok-os.pdf">Overview of the POK Operating System</a></li>
-</ul>
-
-<h1 id="ports">Ports and build guides</h1>
-<p>Use the <a href="https://github.com/pok-kernel/pok#support-and-test-coverage">kernel repository’s support and test matrix</a>
-for current coverage. Physical-board smoke tests are separate from CI emulation tests.</p>
-<ul>
-  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-x86.md">x86</a>:
-    single-CPU and selected four-vCPU SMP tests in QEMU CI.</li>
-  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-ppc.md">PowerPC/PReP</a> and
-    <a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-sparc.md">SPARC/LEON3</a>:
-    selected single-core deployments in QEMU CI.</li>
-  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-arm.md">Arm Cortex-M4 / STM32 B-L475E-IOT01A</a>:
-    scheduling and MPU fault recovery in QEMU CI; a peer-access and cold-restart smoke test also passed
-    on a physical B-L475E-IOT01A using J-Link/SWD.</li>
-  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-rp2350.md">Arm Cortex-M33 / Raspberry Pi Pico 2</a>:
-    single-core, UF2 build and Cortex-M33 scheduling/MPU tests in QEMU on MPS2 AN521.
-    Physical Pico 2 W smoke test passed on 18 December 2026.</li>
-  <li><a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-rp2350.md#risc-v-hazard3">RISC-V Hazard3 / Raspberry Pi Pico 2</a>:
-    single-hart, UF2 build and RV32 scheduling/PMP tests in QEMU on <code>virt</code>.
-    Physical Pico 2 W smoke test passed on 18 December 2026.</li>
-</ul>
-<p>For both Pico 2 ports, the physical tests exercised partition switching, rejection of a peer partition’s
-RAM read, and a cold restart. Success was verified by the board’s BOOTSEL return, not by UART.
-The substitute QEMU machines do not emulate the Pico 2 Boot ROM or peripherals.</p>
-
-<h1 id="technical-materials">Technical Materials</h1>
-<ul>
-  <li><a href="/toolchain-ppc/">Build PowerPC toolchain</a></li>
-  <li><a href="/toolchain-leon/">Build Leon toolchain</a></li>
 </ul>
 
 <h1 id="academic-publications">Academic publications</h1>
@@ -119,7 +114,6 @@ system</a></li>
   <li>Zhao, Yongwang. “Formal specification and verification of separation kernels: An overview.” ArXiv e-prints, no (2015).</li>
   <li>Carvalho, Adriano, et al. “Functionality Farming in POK/Rodosvisor.”</li>
 </ul>
-
 
   </div>
 

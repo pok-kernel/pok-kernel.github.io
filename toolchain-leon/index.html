@@ -57,43 +57,8 @@
   -->
 
   <div class="post-content">
-    <h1 id="compile-and-install-sparcleon3-toolchain">Compile and install SPARC/LEON3 toolchain</h1>
-
-<p>This has been done on Linux. At this time, the SPARC toolchain does not work on Windows.</p>
-
-<p>The target is <code class="highlighter-rouge">sparc-elf</code>. So, you have to build binutils and gcc for this target. First, build and install binutils. Then, compile gcc.</p>
-
-<p>It has been tested with the following versions :</p>
-<ul>
-  <li>binutils : 2.20</li>
-  <li>gcc : 4.4.2</li>
-</ul>
-
-<h2 id="build-and-install-binutils">Build and install binutils</h2>
-
-<ol>
-  <li>Download the lastest version of binutils</li>
-  <li>Untar the archive</li>
-  <li>Invoke configure for the sparc-elf target : <code class="highlighter-rouge">./configure --target=sparc-elf</code></li>
-  <li>Compile and install : make all install</li>
-</ol>
-
-<h2 id="build-and-install-gcc">Build and install gcc</h2>
-<p>Be sure that the pre-compiled binutils are in your PATH variable</p>
-<ol>
-  <li>Download gcc</li>
-  <li>Untar gcc (tar zxvf gcc…tgz)</li>
-  <li>Create a separate directory to build gcc (mkdir build)</li>
-  <li>Enter this directory (cd build)</li>
-  <li>Configure gcc distribution : <code class="highlighter-rouge">../gcc-x.x.x/configure --enable-languages=c --target=sparc-elf --disable-nls --disable-libssp -C --without-headers --with-gnu-as –with-gnu-ld --with-newlib</code></li>
-  <li>Invoke make for building gcc</li>
-  <li>Install, invoke make install</li>
-</ol>
-
-<h2 id="configure-the-pok-toolchain">Configure the POK toolchain</h2>
-
-<p>Issue <code class="highlighter-rouge">make configure</code> in the top directory of POK. If the toolchain is installed, it should print an appropriate message, showing that GCC and binutils for SPARC have been detected.</p>
-
+<h1 id="compile-and-install-sparc-leon3-toolchain">SPARC/LEON3 build guide</h1>
+<p>The legacy toolchain instructions have been retired. The <a href="https://github.com/pok-kernel/pok/blob/main/doc/meson-sparc.md">maintained SPARC/LEON3 guide</a> lists the cross-toolchain packages and shows how to build with Meson and boot the hello-world example in QEMU.</p>
 
   </div>
 
